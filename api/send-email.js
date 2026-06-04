@@ -453,6 +453,9 @@ export default async function handler(request, response) {
     return nodeJson(response, result.status, body);
   } catch (error) {
     const status = error?.status || 500;
+    if (status >= 500) {
+      console.error("send-email failed:", error);
+    }
     const publicMessage =
       status >= 500
         ? "We could not send this online. Please call or email us directly."

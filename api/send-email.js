@@ -107,12 +107,6 @@ function isAllowedOrigin(request) {
   return allowedOrigins.has(origin);
 }
 
-function ensureUpstashConfigured() {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
-    throw Object.assign(new Error("Rate limiting is not configured"), { status: 500 });
-  }
-}
-
 async function readPayload(request) {
   if (request.body && typeof request.body === "object" && !(request.body instanceof ReadableStream)) {
     return request.body;
@@ -390,7 +384,7 @@ async function handleRequest(request) {
   const payload = validateSubmission(rawPayload);
 
   await verifyTurnstile(payload.turnstileToken, clientIp);
-  ensureUpstashConfigured();
+  // Rate limiting and duplicate detection are best-effort: they no-op when Upstash is not configured.
   await enforceRateLimit(`lead:rate:ip:${clientIp}`, IP_RATE_LIMIT.limit, IP_RATE_LIMIT.windowSeconds);
   await enforceRateLimit(`lead:rate:email:${payload.email}`, EMAIL_RATE_LIMIT.limit, EMAIL_RATE_LIMIT.windowSeconds);
   await enforceDuplicate(payload);

@@ -40,6 +40,11 @@ RESEND_FROM_EMAIL="Premium Maxi Taxi Melbourne <book@premiummaxicab.com.au>"
 CLOUDFLARE_TURNSTILE_SITE_KEY=
 CLOUDFLARE_TURNSTILE_SECRET_KEY=
 PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY=
+```
+
+Optional environment variables (forms work without them; setting both enables IP/email rate limiting and duplicate-submission blocking):
+
+```sh
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 ```

@@ -371,7 +371,10 @@ async function handleRequest(request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.BOOKING_EMAIL_TO || "awaledev36@gmail.com";
+  const to = (process.env.BOOKING_EMAIL_TO || "book@premiummaxicab.com.au,awaledev36@gmail.com")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
   const from = process.env.RESEND_FROM_EMAIL || "Premium Maxi Taxi Melbourne <book@premiummaxicab.com.au>";
   const monitoringRecipient = "awaledev36@gmail.com";
 
@@ -424,7 +427,9 @@ async function handleRequest(request) {
     apiKey,
     from,
     to,
-    bcc: to === monitoringRecipient ? undefined : monitoringRecipient,
+    bcc: to.some((address) => address.toLowerCase() === monitoringRecipient.toLowerCase())
+      ? undefined
+      : monitoringRecipient,
     replyTo: payload.email,
     subject: internalSubject,
     html: internalHtml,
@@ -434,7 +439,7 @@ async function handleRequest(request) {
     apiKey,
     from,
     to: payload.email,
-    replyTo: to,
+    replyTo: to[0],
     subject: customerSubject,
     html: customerHtml,
   });

@@ -35,7 +35,7 @@ Required Vercel environment variables for form emails:
 
 ```sh
 RESEND_API_KEY=
-BOOKING_EMAIL_TO=awaledev36@gmail.com
+BOOKING_EMAIL_TO=book@premiummaxicab.com.au,awaledev36@gmail.com
 RESEND_FROM_EMAIL="Premium Maxi Taxi Melbourne <book@premiummaxicab.com.au>"
 CLOUDFLARE_TURNSTILE_SITE_KEY=
 CLOUDFLARE_TURNSTILE_SECRET_KEY=
@@ -49,6 +49,7 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 ```
 
+`BOOKING_EMAIL_TO` accepts a comma-separated list, so booking/contact emails can be delivered to multiple recipients.
 `RESEND_FROM_EMAIL` must use a domain verified in Resend before production emails can send reliably.
 `PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY` should match `CLOUDFLARE_TURNSTILE_SITE_KEY`; it is exposed in the form HTML so Turnstile can render. The secret key and Upstash token must remain server-only.
 
